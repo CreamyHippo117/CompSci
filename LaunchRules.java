@@ -1,14 +1,14 @@
 public class LaunchRules {
    
     public boolean isScrubbed(int windMph, boolean skyClear) {
-        return windMph > 20 && !skyClear;
+        return windMph >= 20 && !skyClear;
     }
 
     // Returns true when the launch director can say go.
     // First draft: !(abortCalled || !ignitionOk)
     // to-do: rewrite the first draft with De Morgan's laws
     public boolean isGo(boolean abortCalled, boolean ignitionOk) {
-        return !abortCalled || !ignitionOk;
+        return !abortCalled && !ignitionOk;
     }
 
     // Returns true when the launch may go ahead.
@@ -16,7 +16,7 @@ public class LaunchRules {
     // to-do: rewrite the first draft with De Morgan's laws
     public boolean canLaunch(int windMph, boolean abortCalled,
             boolean ignitionOk, boolean backupLoaded) {
-        return windMph < 20 || abortCalled || (ignitionOk && backupLoaded);
+        return windMph < 20 && abortCalled && (ignitionOk || backupLoaded);
     }
 
     // Part B: pull the ! out. One !( around the whole condition.
@@ -32,7 +32,7 @@ public class LaunchRules {
     // First draft: tempF <= 95 && !sparkNearby
     // to-do: rewrite the first draft as one ! in front of parentheses
     public boolean canFuel(int tempF, boolean sparkNearby) {
-        return !(tempF > 95 && sparkNearby);
+        return !(tempF > 95 || sparkNearby);
     }
 
     // Returns true when the range officer holds the launch.
@@ -40,7 +40,7 @@ public class LaunchRules {
     // to-do: rewrite the first draft as one ! in front of parentheses
     public boolean isHold(int windMph, boolean skyClear,
             boolean abortCalled, boolean rangeSafe) {
-        return !(windMph < 20 || skyClear || !abortCalled || rangeSafe);
+        return !(windMph < 20 && skyClear && !abortCalled && rangeSafe);
     }
 
 }
