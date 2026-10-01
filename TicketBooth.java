@@ -15,7 +15,7 @@ public class TicketBooth {
     // Returns the name of the show.
     // to-do: implement getShowName
     public String getShowName() {
-        return "";
+        return showName;
     }
 
     // Returns the hour the show starts, on a 24-hour clock.
@@ -81,8 +81,13 @@ public class TicketBooth {
 
     // Returns "morning" before 12, "matinee" from 12 through 16, and "evening" from 17 on.
     public String showtimeLabel() {
-        return "";
-         
+         if (showHour >= 17) {
+            return "evening";
+        } else if (showHour >= 12) {
+            return "matinee";
+        } else {
+            return "morning";
+        }
     }
 
     // Returns "red" for 12 and under, "yellow" for 13 through 17, and "green" for 18 and up.
@@ -91,7 +96,7 @@ public class TicketBooth {
         if (age <= 12) {
             color = "red";
         }
-        if (age <= 17) {
+        else if (age <= 17) {
             color = "yellow";
         }
         return color;
