@@ -1,14 +1,14 @@
 public class LaunchRules {
    
     public boolean isScrubbed(int windMph, boolean skyClear) {
-        return windMph >= 20 && !skyClear;
+        return windMph >= 20 || !skyClear;
     }
 
     // Returns true when the launch director can say go.
     // First draft: !(abortCalled || !ignitionOk)
     // to-do: rewrite the first draft with De Morgan's laws
     public boolean isGo(boolean abortCalled, boolean ignitionOk) {
-        return !abortCalled && !ignitionOk;
+        return !abortCalled && ignitionOk;
     }
 
     // Returns true when the launch may go ahead.
@@ -16,7 +16,7 @@ public class LaunchRules {
     // to-do: rewrite the first draft with De Morgan's laws
     public boolean canLaunch(int windMph, boolean abortCalled,
             boolean ignitionOk, boolean backupLoaded) {
-        return windMph < 20 && abortCalled && (ignitionOk || backupLoaded);
+        return windMph < 20 && !abortCalled && (ignitionOk || backupLoaded);
     }
 
     // Part B: pull the ! out. One !( around the whole condition.
@@ -25,7 +25,7 @@ public class LaunchRules {
     // First draft: x <= 0 || y <= 0
     // to-do: rewrite the first draft as one ! in front of parentheses
     public boolean notBothPositive(int x, int y) {
-        return !(x > 0 || y > 0);
+        return !(x > 0 && y > 0);
     }
 
     // Returns true when fueling is safe.
