@@ -35,10 +35,7 @@ public class TicketBooth {
     // Returns "child", "student", "adult", or "senior" for one age.
     // to-do: implement priceCategory
     public String priceCategory(int age) {
-        if ( age <= 0 || age > 100){
-            return "";
-        }
-        else if (age <= 12){
+        if (age <= 12){
             return "child";
         }
         else if (age <= 17){
@@ -115,21 +112,45 @@ public class TicketBooth {
     // Stores the new hour only when it is 10 through 23.
     // to-do: implement setShowHour
     public void setShowHour(int newShowHour) {
-        
+        if (newShowHour > 10 || newShowHour > 23){
+            System.out.println("Invalid show hour" + newShowHour);
+            return;
+        }
+        showHour = newShowHour;
     }
 
     // Stores the new count only when it is 0 through 200.
     // to-do: implement setSeatsLeft
     public void setSeatsLeft(int newSeatsLeft) {
+        if (newSeatsLeft < 0 || newSeatsLeft > 200){
+            System.out.println("Invalid seat count: " + newSeatsLeft);
+            return;
+        }
+        seatsLeft = newSeatsLeft;
     }
 
     // Stores the new name only when it is not null and not empty.
     // to-do: implement setShowName
     public void setShowName(String newShowName) {
+        if (newShowName.length() == 0 || newShowName.equals(null)) {
+            System.out.println("Invalid show name");
+        }
+        showName = newShowName;
     }
 
     // Sells the seats when the group fits. Otherwise prints why and changes nothing.
     // to-do: implement sell
     public void sell(int groupSize) {
+            if (groupSize < 1) {
+        System.out.println("Invalid group size: " + groupSize);
+        return;
+    }
+
+    if (groupSize > seatsLeft) {
+        System.out.println("Not enough seats for " + groupSize);
+        return;
+    }
+
+    seatsLeft -= groupSize;
     }
 }
