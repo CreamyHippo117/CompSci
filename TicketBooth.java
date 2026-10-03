@@ -132,7 +132,7 @@ public class TicketBooth {
     // Stores the new name only when it is not null and not empty.
     // to-do: implement setShowName
     public void setShowName(String newShowName) {
-        if (newShowName.length() == 0 || newShowName.equals(null)) {
+        if (newShowName == null || newShowName.length() == 0) {
             System.out.println("Invalid show name");
             return;
         }
