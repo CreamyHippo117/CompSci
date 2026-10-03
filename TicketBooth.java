@@ -101,7 +101,7 @@ public class TicketBooth {
 
     // Returns 2 for a member and 0 for anyone else.
     public int memberDiscount(boolean isMember) {
-        if (isMember = true) {
+        if (isMember == true) {
             return 2;
         }
         return 0;
@@ -112,8 +112,8 @@ public class TicketBooth {
     // Stores the new hour only when it is 10 through 23.
     // to-do: implement setShowHour
     public void setShowHour(int newShowHour) {
-        if (newShowHour > 10 || newShowHour > 23){
-            System.out.println("Invalid show hour" + newShowHour);
+        if (newShowHour < 10 || newShowHour > 23){
+            System.out.println("Invalid show hour: " + newShowHour);
             return;
         }
         showHour = newShowHour;
@@ -134,6 +134,7 @@ public class TicketBooth {
     public void setShowName(String newShowName) {
         if (newShowName.length() == 0 || newShowName.equals(null)) {
             System.out.println("Invalid show name");
+            return;
         }
         showName = newShowName;
     }
