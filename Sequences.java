@@ -18,15 +18,16 @@ public class Sequences {
     // Read REQ 03
     public String countUp(int start, int limit) {
         String result = "";
-        if (start > limit){
-            return "";
+
+    for (int count = start; count <= limit; count = count + 1) {
+        if (count == start) {
+            result = result + count;
         }
         else {
-            for (int count = start; count <= limit; count = count + 1) {
-                result = result + " " + count;
-            }
+            result = result + " " + count;
         }
-        return result;
+    }
+    return result;
     }
 
     // Read REQ 04
@@ -48,22 +49,19 @@ public class Sequences {
     public int productOfFirst(int n) {
         int total = 1;
 
-        if (n <= 0){
-            return 0;
-        }
-        else {
             for (int count = 1; count <= n; count = count + 1){
                 total = total * count;
             }
+            return total;
         }
-        return total;
-    }
+        
+
 
     // Read REQ 06
     public int countMultiples(int n, int factor) {
         int factors = 0;
 
-        if (n <= 0){
+        if (factor == 0){
             return 0;
         }
         else {
@@ -90,14 +88,9 @@ public class Sequences {
     public int power(int base, int exponent) {
         int result = 1;
 
-        if (base <= 0) {
-            return 1;
-        }
-        else{
         for (int count = 1; count < exponent; count = count + 1){
             result = result * base;
         }
         return result;
         }
     }
-}
