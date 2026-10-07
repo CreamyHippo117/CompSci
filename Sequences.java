@@ -86,11 +86,12 @@ public class Sequences {
 
     // Read REQ 08
     public int power(int base, int exponent) {
-        int result = 1;
+    int result = 1;
 
-        for (int count = 1; count < exponent; count = count + 1){
-            result = result * base;
-        }
-        return result;
-        }
+    for (int count = 0; count < exponent; count = count + 1) {
+        result = result * base;
+    }
+
+    return result;
+    }
     }
