@@ -23,7 +23,7 @@ public class Sequences {
         }
         else {
             for (int count = start; count <= limit; count = count + 1) {
-                return result + " " + count;
+                result = result + " " + count;
             }
         }
         return result;
@@ -46,7 +46,7 @@ public class Sequences {
 
     // Read REQ 05
     public int productOfFirst(int n) {
-        int total = 0;
+        int total = 1;
 
         if (n <= 0){
             return 0;
@@ -80,7 +80,7 @@ public class Sequences {
     public String repeat(String s, int times) {
         String result = "";
 
-        for (int count = 0; count <= times; count += 1){
+        for (int count = 0; count < times; count += 1){
             result = result + s;
         }
         return result;
