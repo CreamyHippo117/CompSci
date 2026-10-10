@@ -105,4 +105,40 @@ public class Phrase {
         return true;
     }
 
+    
+    public String everyNthChar(int n) {
+        String result = "";
+
+        for (int i = 0; i < text.length(); i += n) {
+            result += text.charAt(i);
+        }
+
+        return result;
+    }
+
+    public boolean isPalindromeIgnoringSpaces() {
+        int left = 0;
+        int right = text.length() - 1;
+
+        while (left < right) {
+            if (text.charAt(left) == ' ') {
+                left++;
+            } else if (text.charAt(right) == ' ') {
+                right--;
+            } else {
+                String a = text.substring(left, left + 1).toLowerCase();
+                String b = text.substring(right, right + 1).toLowerCase();
+
+                if (!a.equals(b)) {
+                    return false;
+                }
+
+                left++;
+                right--;
+            }
+        }
+
+        return true;
+    }
 }
+
