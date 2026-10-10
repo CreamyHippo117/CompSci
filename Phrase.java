@@ -64,7 +64,7 @@ public class Phrase {
     // Read REQ 07
     public int countOccurrences(String target) {
         int total = 0;
-        for (int count = 0; count < text.length() - target.length(); count ++){
+        for (int count = 0; count <= text.length() - target.length(); count ++){
             if (text.substring(count, count + target.length()).equals(target)){
                 total ++;
             }
