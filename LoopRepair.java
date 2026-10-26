@@ -66,7 +66,7 @@ public class LoopRepair {
     public int sumTo(int n) {
         int sum = 0;
         for (int number = 0; number <= n; number++) {
-            sum = number;
+            sum += number;
         }
         return sum;
     }
@@ -79,7 +79,6 @@ public class LoopRepair {
         String stars = "";
         for (int i = 0; i < count; i++) {
             stars += "*";
-            return stars;
         }
         return stars;
     }
@@ -91,8 +90,7 @@ public class LoopRepair {
     public int countAbove(int[] nums, int limit) {
         int count = 0;
         for (int value : nums) {
-            count = 0;
-            if (value >= limit) {
+            if (value > limit) {
                 count++;
             }
         }
@@ -105,7 +103,7 @@ public class LoopRepair {
     // Method Call That Caught It:
     public String reversed(String text) {
         String result = "";
-        for (int i = text.length(); i >= 0; i--) {
+        for (int i = text.length() - 1; i >= 0; i--) {
             result += text.charAt(i);
         }
         return result;
