@@ -17,9 +17,9 @@ public class LoopRepair {
     }
 
     // Read REQ 04
-    // Bug Found:
-    // Variables Watched:
-    // Method Call That Caught It:
+    // Bug Found: didnt halve anything
+    // Variables Watched: remaining, halvings
+    // Method Call That Caught It: division
     public int halveSteps(int value) {
         int halvings = 0;
         int remaining = value;
@@ -31,13 +31,13 @@ public class LoopRepair {
     }
 
     // Read REQ 05
-    // Bug Found:
-    // Variables Watched:
-    // Method Call That Caught It:
+    // Bug Found: o instead of 0
+    // Variables Watched: count
+    // Method Call That Caught It: 
     public int countZeros(String digits) {
         int count = 0;
         for (int i = 0; i < digits.length(); i++) {
-            if (digits.substring(i, i + 1).equals("o")) {
+            if (digits.substring(i, i + 1).equals("0")) {
                 count++;
             }
         }
@@ -45,14 +45,14 @@ public class LoopRepair {
     }
 
     // Read REQ 06
-    // Bug Found:
-    // Variables Watched:
+    // Bug Found:  letter didnt have >=, index = 1
+    // Variables Watched: letter, index
     // Method Call That Caught It:
     public int countCapitals(String text) {
         int capitals = 0;
-        for (int index = 1; index < text.length(); index++) {
+        for (int index = 0; index < text.length(); index++) {
             char letter = text.charAt(index);
-            if (letter > 'A' && letter <= 'Z') {
+            if (letter >= 'A' && letter <= 'Z') {
                 capitals++;
             }
         }
@@ -65,7 +65,7 @@ public class LoopRepair {
     // Method Call That Caught It:
     public int sumTo(int n) {
         int sum = 0;
-        for (int number = 1; number <= n; number++) {
+        for (int number = 0; number <= n; number++) {
             sum = number;
         }
         return sum;

@@ -19,7 +19,9 @@ public class ArrayOps {
         String text = "[";
 
         for (int i = 0; i < array.length; i++) {
-            if (array.)
+            if (array){
+                
+            }
         }
         return null;
     }
