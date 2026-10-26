@@ -9,7 +9,7 @@ public class LoopRepair {
         for (int i = 0; i < text.length(); i++) {
             char current = text.charAt(i);
             if (current == 'a' || current == 'e' || current == 'i'
-                    || current == 'o' || current == 'u') {
+                    || current == 'o' || current == 'u' || current >= 'A' || current <= 'Z') {
                 count++;
             }
         }
