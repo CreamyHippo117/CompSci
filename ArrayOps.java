@@ -16,39 +16,65 @@ public class ArrayOps {
 
     // Read REQ 03
     public int[] numbersFrom(int start, int end) {
-        String text = "[";
+        int [] array = new int[end - start + 1];
 
-        for (int i = 0; i < array.length; i++) {
-            if (array){
+        for (int i = start; i <= end; i++) {
+            array[i - start] = 
                 
             }
-        }
+        
         return null;
     }
 
     // Read REQ 04
     public double averageLength(String[] words) {
-        return -999.0;
+        int total = 0;
+        for (int i = 0; i < words.length; i++) {
+            total += words[i].length();
+        }
+        double trueTotal = total/words.length;
+        return trueTotal;
     }
 
     // Read REQ 05
     public boolean hasWord(String[] words, String target) {
+        for (int i = 0; i < words.length; i++) {
+            if (words[i].equals(target)){
+                return true;
+            }
+        }
         return false;
     }
 
     // Read REQ 06
     public int indexOfLongest(String[] words) {
-        return -999;
-    }
+        int HighestCurrent = 0;
+        for (int i = 0; i < words.length; i++) {
+            if (HighestCurrent >= words[i].length()) {
+                HighestCurrent = words[i].length();
+            }
+            }
+            return HighestCurrent;
+        }
+    
 
     // Read REQ 07
     public boolean isIncreasing(int[] nums) {
+        int current = 0;
+        for (int i = 0; i < nums.length; i++) {
+            if (current < nums[i]){
+                return true;
+            }
+        }
         return false;
     }
 
     // Read REQ 08
     public int[] reversed(int[] nums) {
-        return null;
+        int [] array = new int[nums.length];
+        for (int i = nums.length - 1; i >= 0; i--) {
+            
+        }
     }
 
     // Read REQ 09
