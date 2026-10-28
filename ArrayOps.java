@@ -1,10 +1,11 @@
+
 public class ArrayOps {
 
-    // Read REQ 02
+    // REQ 02
     public String toText(int[] nums) {
         String text = "[";
         for (int i = 0; i < nums.length; i++) {
-            if (i > 0){
+            if (i > 0) {
                 text += ", ";
             }
             text += nums[i];
@@ -14,9 +15,9 @@ public class ArrayOps {
         return text;
     }
 
-    // Read REQ 03
+    // REQ 03
     public int[] numbersFrom(int start, int end) {
-          if (end <= start) {
+        if (end <= start) {
             return new int[0];
         }
 
@@ -29,95 +30,107 @@ public class ArrayOps {
         return array;
     }
 
-    // Read REQ 04
+    // REQ 04
     public double averageLength(String[] words) {
-        if (words.length == 0){
+        if (words.length == 0) {
             return 0.0;
         }
+
         int total = 0;
         for (int i = 0; i < words.length; i++) {
             total += words[i].length();
         }
-        double trueTotal = total/words.length;
+
+        double trueTotal = (double) total / words.length;
         return trueTotal;
     }
 
-    // Read REQ 05
+    // REQ 05
     public boolean hasWord(String[] words, String target) {
         for (int i = 0; i < words.length; i++) {
-            if (words[i].equals(target)){
+            if (words[i].equals(target)) {
                 return true;
             }
         }
         return false;
     }
 
-    // Read REQ 06
+    // REQ 06
     public int indexOfLongest(String[] words) {
-        if (words.length == 0){
+        if (words.length == 0) {
             return -1;
         }
-        int HighestCurrent = 0;
-        for (int i = 0; i < words.length; i++) {
-            if (HighestCurrent >= words[i].length()) {
-                HighestCurrent = words[i].length();
-            }
-            }
-            return HighestCurrent;
-        }
-    
 
-    // Read REQ 07
+        int HighestCurrent = 0;
+
+        for (int i = 0; i < words.length; i++) {
+            if (words[i].length() > words[HighestCurrent].length()) {
+                HighestCurrent = i;
+            }
+        }
+
+        return HighestCurrent;
+    }
+
+    // REQ 07
     public boolean isIncreasing(int[] nums) {
-        int current = 0;
-        for (int i = 0; i < nums.length; i++) {
-            if (current < nums[i]){
+        for (int i = 1; i < nums.length; i++) {
+            if (nums[i] <= nums[i - 1]) {
                 return false;
             }
         }
         return true;
     }
 
-    // Read REQ 08
+    // REQ 08
     public int[] reversed(int[] nums) {
-        int [] array = new int[nums.length];
+        int[] array = new int[nums.length];
         int index = 0;
+
         for (int i = nums.length - 1; i >= 0; i--) {
             array[index] = nums[i];
             index++;
         }
+
         return array;
     }
 
-    // Read REQ 09
+    // REQ 09
     public int[] removeAndShift(int[] nums, int index) {
-      for (int i = index; i < nums.length - 1; i++) {
-        nums[i] = nums[i+1];
-      }
-       nums[nums.length-1] = 0;
-       return nums;
-    }
-
-    // Read REQ 10
-    public int[] valuesInRange(int[] nums, int low, int high) {
-    int count = 0;
-       for (int i = 0; i < nums.length; i++) {
-         if (nums[i] >= low && nums[i] <= high) {
-            count++;
-         }
-       }
-       int [] array = new int[count];
-       int index = 0;
-       for (int i = 0; i < array.length; i++) {
-        if (nums[i] >= low && nums[i] <= high) {
-            array[index] = nums[i];
-            index++;
+        for (int i = index; i < nums.length - 1; i++) {
+            nums[i] = nums[i + 1];
         }
-       }
-       return array;
+
+        nums[nums.length - 1] = 0;
+
+        return nums;
     }
 
-        public boolean hasMatchingEnds(int[] nums, int n) {
+    // REQ 10
+    public int[] valuesInRange(int[] nums, int low, int high) {
+        int count = 0;
+
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] >= low && nums[i] <= high) {
+                count++;
+            }
+        }
+
+        int[] array = new int[count];
+        int index = 0;
+
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] >= low && nums[i] <= high) {
+                array[index] = nums[i];
+                index++;
+            }
+        }
+
+        return array;
+    }
+
+    // STRETCH 01
+    public boolean hasMatchingEnds(int[] nums, int n) {
         for (int i = 0; i < n; i++) {
             if (nums[i] != nums[nums.length - n + i]) {
                 return false;
@@ -127,7 +140,8 @@ public class ArrayOps {
         return true;
     }
 
-      public int sumSkipping13(int[] nums) {
+    // STRETCH 02
+    public int sumSkipping13(int[] nums) {
         int sum = 0;
 
         for (int i = 0; i < nums.length; i++) {
@@ -137,5 +151,5 @@ public class ArrayOps {
         }
 
         return sum;
-      }
     }
+}
