@@ -10,16 +10,16 @@ public class LoopRepairTester {
 
         System.out.println("countZeros(\"1234\") -> " + repair.countZeros("1234"));
 
-        // System.out.println("countCapitals(\"one Big Dog\") -> "
-        //         + repair.countCapitals("one Big Dog"));
+        System.out.println("countCapitals(\"one Big Dog\") -> "
+                + repair.countCapitals("one Big Dog"));
 
-        // System.out.println("sumTo(5) -> " + repair.sumTo(5));
+        System.out.println("sumTo(5) -> " + repair.sumTo(5));
 
-        // System.out.println("buildStars(4) -> [" + repair.buildStars(4) + "]");
+        System.out.println("buildStars(4) -> [" + repair.buildStars(4) + "]");
 
-        // System.out.println("countAbove({3, 7, 15}, 10) -> "
-        //         + repair.countAbove(new int[] {3, 7, 15}, 10));
+        System.out.println("countAbove({3, 7, 15}, 10) -> "
+                + repair.countAbove(new int[] {3, 7, 15}, 10));
 
-        // System.out.println("reversed(\"loops\") -> [" + repair.reversed("loops") + "]");
+        System.out.println("reversed(\"loops\") -> [" + repair.reversed("loops") + "]");
     }
 }

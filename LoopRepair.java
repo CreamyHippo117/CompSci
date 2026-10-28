@@ -9,7 +9,9 @@ public class LoopRepair {
         for (int i = 0; i < text.length(); i++) {
             char current = text.charAt(i);
             if (current == 'a' || current == 'e' || current == 'i'
-                    || current == 'o' || current == 'u' || current >= 'A' || current <= 'Z') {
+                    || current == 'o' || current == 'u'
+                    || current == 'A' || current == 'E' || current == 'I'
+                    || current == 'O' || current == 'U') {
                 count++;
             }
         }
@@ -20,14 +22,14 @@ public class LoopRepair {
     // Bug Found: didnt halve anything
     // Variables Watched: remaining, halvings
     // Method Call That Caught It: division
-    public int halveSteps(int value) {
+     public int halveSteps(int value) {
         int halvings = 0;
         int remaining = value;
         while (remaining > 1) {
             remaining = remaining / 2;
             halvings++;
         }
-        return remaining;
+        return halvings;
     }
 
     // Read REQ 05
