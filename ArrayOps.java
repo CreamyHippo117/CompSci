@@ -31,6 +31,9 @@ public class ArrayOps {
 
     // Read REQ 04
     public double averageLength(String[] words) {
+        if (words.length == 0){
+            return 0.0;
+        }
         int total = 0;
         for (int i = 0; i < words.length; i++) {
             total += words[i].length();
@@ -51,6 +54,9 @@ public class ArrayOps {
 
     // Read REQ 06
     public int indexOfLongest(String[] words) {
+        if (words.length == 0){
+            return -1;
+        }
         int HighestCurrent = 0;
         for (int i = 0; i < words.length; i++) {
             if (HighestCurrent >= words[i].length()) {
@@ -66,10 +72,10 @@ public class ArrayOps {
         int current = 0;
         for (int i = 0; i < nums.length; i++) {
             if (current < nums[i]){
-                return true;
+                return false;
             }
         }
-        return false;
+        return true;
     }
 
     // Read REQ 08
@@ -80,7 +86,7 @@ public class ArrayOps {
             array[index] = nums[i];
             index++;
         }
-        return nums;
+        return array;
     }
 
     // Read REQ 09
@@ -94,7 +100,7 @@ public class ArrayOps {
 
     // Read REQ 10
     public int[] valuesInRange(int[] nums, int low, int high) {
-        int count = 0;
+    int count = 0;
        for (int i = 0; i < nums.length; i++) {
          if (nums[i] >= low && nums[i] <= high) {
             count++;
@@ -111,8 +117,7 @@ public class ArrayOps {
        return array;
     }
 
-       // STRETCH 01
-    public boolean hasMatchingEnds(int[] nums, int n) {
+        public boolean hasMatchingEnds(int[] nums, int n) {
         for (int i = 0; i < n; i++) {
             if (nums[i] != nums[nums.length - n + i]) {
                 return false;
@@ -121,20 +126,15 @@ public class ArrayOps {
 
         return true;
     }
-
-    // STRETCH 02
-    public int sumSkipping13(int[] nums) {
+    
+      public int sumSkipping13(int[] nums) {
         int sum = 0;
 
         for (int i = 0; i < nums.length; i++) {
-            if (nums[i] == 13) {
-                i++;
-            } else {
+            if (nums[i] != 13 && (i == 0 || nums[i - 1] != 13)) {
                 sum += nums[i];
             }
         }
 
         return sum;
     }
-
-}
