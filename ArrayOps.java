@@ -110,4 +110,31 @@ public class ArrayOps {
        }
        return array;
     }
+
+       // STRETCH 01
+    public boolean hasMatchingEnds(int[] nums, int n) {
+        for (int i = 0; i < n; i++) {
+            if (nums[i] != nums[nums.length - n + i]) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    // STRETCH 02
+    public int sumSkipping13(int[] nums) {
+        int sum = 0;
+
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] == 13) {
+                i++;
+            } else {
+                sum += nums[i];
+            }
+        }
+
+        return sum;
+    }
+
 }
