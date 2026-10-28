@@ -16,14 +16,17 @@ public class ArrayOps {
 
     // Read REQ 03
     public int[] numbersFrom(int start, int end) {
-        int [] array = new int[end - start + 1];
+          if (end <= start) {
+            return new int[0];
+        }
 
-        for (int i = start; i <= end; i++) {
-            array[i - start] = 
-                
-            }
-        
-        return null;
+        int[] array = new int[end - start];
+
+        for (int i = start; i < end; i++) {
+            array[i - start] = i;
+        }
+
+        return array;
     }
 
     // Read REQ 04
@@ -72,18 +75,39 @@ public class ArrayOps {
     // Read REQ 08
     public int[] reversed(int[] nums) {
         int [] array = new int[nums.length];
+        int index = 0;
         for (int i = nums.length - 1; i >= 0; i--) {
-            
+            array[index] = nums[i];
+            index++;
         }
+        return nums;
     }
 
     // Read REQ 09
     public int[] removeAndShift(int[] nums, int index) {
-        return null;
+      for (int i = index; i < nums.length - 1; i++) {
+        nums[i] = nums[i+1];
+      }
+       nums[nums.length-1] = 0;
+       return nums;
     }
 
     // Read REQ 10
     public int[] valuesInRange(int[] nums, int low, int high) {
-        return null;
+        int count = 0;
+       for (int i = 0; i < nums.length; i++) {
+         if (nums[i] >= low && nums[i] <= high) {
+            count++;
+         }
+       }
+       int [] array = new int[count];
+       int index = 0;
+       for (int i = 0; i < array.length; i++) {
+        if (nums[i] >= low && nums[i] <= high) {
+            array[index] = nums[i];
+            index++;
+        }
+       }
+       return array;
     }
 }
