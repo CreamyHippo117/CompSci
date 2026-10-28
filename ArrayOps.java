@@ -126,7 +126,7 @@ public class ArrayOps {
 
         return true;
     }
-    
+
       public int sumSkipping13(int[] nums) {
         int sum = 0;
 
@@ -137,4 +137,5 @@ public class ArrayOps {
         }
 
         return sum;
+      }
     }
