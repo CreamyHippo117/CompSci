@@ -25,4 +25,13 @@ public class Point {
         double distance = Math.sqrt(Math.pow(x1, 2) + Math.pow(y1, 2));
         return distance;
     }
+
+
+public Point midpointWith(Point other) {
+    int midX = (this.getX() + other.getX()) / 2;
+    int midY = (this.getY() + other.getY()) / 2;
+
+    return new Point(midX, midY);
+}
+
 }
