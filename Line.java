@@ -15,7 +15,7 @@ public class Line {
     }
 
     public double calculateSlope(){
-        return (p2.getY() - p1.getY())/(p2.getX() - p1.getX());
+        return (double)(p2.getY() - p1.getY())/(p2.getX() - p1.getX());
     }
     public String pointSlopeForm() {
     double m = this.calculateSlope();
