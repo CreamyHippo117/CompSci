@@ -7,15 +7,16 @@ public class Dog {
     private boolean stillInFacility;
     private static int dogsCreated = 0;
 
-    public Dog(){
-        this.name = name;
-        this.ownerName = ownerName;
-        this.age = age;
-        this.dogId = dogId;
-        this.dogTag = dogTag;
-        this.stillInFacility = stillInFacility;
-        dogsCreated++;
-    }
+    public Dog() {
+    this.name = "Unnamed";
+    this.ownerName = "Unknown";
+    this.age = 1;
+    this.dogId = 100;
+    this.dogTag = "100G";
+    this.stillInFacility = true;
+
+    dogsCreated++;
+}
 
     public String getName(){
         return name;

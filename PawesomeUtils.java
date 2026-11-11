@@ -32,13 +32,17 @@ public class PawesomeUtils {
     String expectedTag = generateDogTag(id, c);
     return expectedTag.equals(dog.getDogTag());
 }
-public static String pickup(Dog dog, String person){
-    if(dog == null){
+
+public static String pickup(Dog dog, String person) {
+    if (dog == null) {
         return "No dog to pick up";
     }
-    else if (person.equals(dog.getOwnerName()) && dog.isStillInFacility() == false){
-        return dog.getName() + " Is not in the facility";
+
+    if (person.equals(dog.getOwnerName())) {
+        dog.setStillInFacility(false);
+        return dog.getName() + " has left the facility";
     }
+
     return "Pickup denied: " + person
            + " is not the dog's owner.";
 }
