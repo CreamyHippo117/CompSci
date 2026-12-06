@@ -1,4 +1,4 @@
-public class Rectangle extends Polygon {
+public class Rectangle extends Polygon implements Scalable {
 private double length;
 private double width;
 
@@ -7,6 +7,10 @@ private static double nonnegative(double value){
             return 0;
         }
         return value;
+    }
+    public void scale(double factor) {
+        this.length *= factor;
+        this.width *= factor;
     }
  public Rectangle(int length, int width){
     super(4);

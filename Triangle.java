@@ -1,4 +1,4 @@
-public class Triangle extends Polygon {
+public class Triangle extends Polygon implements Scalable {
     private double base;
     private double height;
 
@@ -8,6 +8,10 @@ public class Triangle extends Polygon {
     }
     return value;
     }   
+    public void scale(double factor){
+        this.base *= factor;
+        this.height *= factor;
+    }
     public Triangle(int base, int height){
         super(3);
         this.base = nonnegative(base);
