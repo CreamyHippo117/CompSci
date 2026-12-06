@@ -9,7 +9,7 @@ public class ShapeTester {
         Kite kite = new Kite(6, 4);
 
         // One Polygon[] holds four different kinds of shape.
-        Polygon[] shapes = {rectangle, square, triangle, kite};
+        
 
         // Uncomment each block as you finish its method.
         // System.out.println("total area: " + tools.totalArea(shapes));
