@@ -1,4 +1,4 @@
-public class Rectangle extends Polygon implements Scalable {
+public class Rectangle extends Polygon implements Scalable, HasPerimeter {
 private double length;
 private double width;
 
@@ -40,5 +40,8 @@ private static double nonnegative(double value){
             return true;
         }
         return false;
+    }
+    public double getPerimeter(){
+        return 2 * (this.length + this.width);
     }
 }

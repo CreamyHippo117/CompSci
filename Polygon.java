@@ -1,4 +1,4 @@
-public public abstract class Polygon {
+public abstract class Polygon {
     private int numberOfSides;
 
     public Polygon(int numberOfSides) {
@@ -18,6 +18,4 @@ public public abstract class Polygon {
     public String toString() {
         return "This is a Polygon.";
     }
-} {
-    
 }

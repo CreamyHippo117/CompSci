@@ -17,3 +17,4 @@ public class Square extends Rectangle {
       public String toString(){
         return super.toString() + " this shape is also a square.";
     }
+}

@@ -3,6 +3,7 @@ public class Kite extends Polygon {
     private double diagonal2;
 
     public Kite(int diagonal1, int diagonal2){
+        super(4);
         this.diagonal1 = diagonal1;
         this.diagonal2 = diagonal2;
     }

@@ -38,4 +38,13 @@ public class ShapeTools {
         }
     }
 }
+    public int countLargerThan(Polygon[] shapes, double area){
+        int count = 0;
+        for (int i = 0; i < shapes.length; i++) {
+            if (shapes[i].getArea() > area) {
+                count++;
+            }
+        }
+        return count;
+    }
 }
