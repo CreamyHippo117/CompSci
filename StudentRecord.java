@@ -1,6 +1,19 @@
-public class StudentRecord {
+public class StudentRecord implements Comparable<StudentRecord> {
     private String name;
     private int[] scores;
+
+    public int compareTo(StudentRecord other){
+        if (this.getFinalAverage() < other.getFinalAverage()){
+            return -1;
+        }
+        if (this.getFinalAverage() > other.getFinalAverage()){
+            return 1;
+        }
+        if  (this.getFinalAverage() == other.getFinalAverage()) {
+            return this.getName().compareTo(other.getName());
+        }
+        return 0;
+    }
 
     public StudentRecord(String name, int[] scores){
         this.name = name;
