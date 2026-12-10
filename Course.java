@@ -65,8 +65,8 @@ public class Course {
         addStudent(new StudentRecord(name, scores));
     }
     public boolean isRanked(){
-        for (int i = 0; i < enrolledStudents.length - 1; i++) {
-         if (enrolledStudents[i].compareTo(enrolledStudents[i + 1]) > 0) {
+        for (int i = 1; i < enrolledStudents.length; i++) {
+         if (enrolledStudents[i - 1].compareTo(enrolledStudents[i]) > 0) {
             return false;
         }
         }
