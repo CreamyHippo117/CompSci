@@ -11,7 +11,9 @@ public class Course {
     public Course(String courseName) {
         this(courseName, new StudentRecord[0]);
     }
-
+    public Course(String courseName, int maxEnrollment){
+        this(courseName, new StudentRecord[maxEnrollment]);
+    }
     public String getCourseName() {
         return courseName;
     }
@@ -20,24 +22,20 @@ public class Course {
         return enrolledStudents;
     }
 
-    public String toString() {
-        String result = "== " + courseName + " ==\n";
-        for (int i = 0; i < enrolledStudents.length; i++) {
-            if (enrolledStudents[i] == null){
-                i++;
-                result += (i) + ".) " + enrolledStudents[i].toString() + "\n";
-            }
-            else{
-            result +=(i + 1) + ".) " + enrolledStudents[i].toString() + "\n";
-            }
+  public String toString() {
+    String result = "== " + courseName + " ==\n";
+    for (int i = 0; i < enrolledStudents.length; i++) {
+        if (enrolledStudents[i] != null) {
+            result += (i + 1) + ".) " + enrolledStudents[i].toString() + "\n";
         }
-        return result;
     }
+    return result;
+}
 
     public String findBestStudent() {
         StudentRecord best = enrolledStudents[0];
         for (int i = 1; i < enrolledStudents.length; i++) {
-            if (enrolledStudents[i].getFinalAverage() > best.getFinalAverage()) {
+            if (best == null || enrolledStudents[i].getFinalAverage() > best.getFinalAverage()) {
                 best = enrolledStudents[i];
             }
         }
@@ -71,14 +69,58 @@ public class Course {
         addStudent(new StudentRecord(name, scores));
     }
     public boolean isRanked(){
-        for (int i = 1; i < enrolledStudents.length; i++) {
-         if (enrolledStudents[i - 1].compareTo(enrolledStudents[i]) > 0) {
+        int lastopen = -1;
+        for (int i = 0; i < enrolledStudents.length; i++) {
+        if (enrolledStudents[i] != null){
+         if (enrolledStudents[lastopen] != null &&
+             enrolledStudents[lastopen].compareTo(enrolledStudents[i]) > 0) {
             return false;
         }
+        lastopen = i;
+    }
         }
         return true;
         }
 
-        
-    }
+        public void enrollStudent(StudentRecord student){
+            for (int i = 0; i < enrolledStudents.length; i++) {
+                if (enrolledStudents[i] == null) {
+                    enrolledStudents[i] = student;
+                    return;
+                }
+            }
+        }
+        public boolean dropStudent(StudentRecord student){
+            for (int i = 0; i < enrolledStudents.length; i++) {
+                if (enrolledStudents[i] != null) {
+                    if (enrolledStudents[i] == student)
+                        enrolledStudents[i] = null;
+                        return true;   
+                    }
+                }
+                return false;
+            }
+            public int countEnrolledStudents(){
+                int count = 0;
+                for (int i = 0; i < enrolledStudents.length; i++) {
+                    if (enrolledStudents[i] != null) {
+                        count++;
+                    }
+                }
+                return count;
+            }
+            public void increaseClassSizeBy(int sizeIncrease){
+                StudentRecord[] added = new StudentRecord[enrolledStudents.length + sizeIncrease];
+                for (int i = 0; i < added.length; i++) {
+                    if (i < enrolledStudents.length) {
+                        added[i] = enrolledStudents[i];
+                    }
+                    else {
+                        added[i] = null;
+                    }
+                }
+                enrolledStudents = added;
+            }
+        }
+    
 
