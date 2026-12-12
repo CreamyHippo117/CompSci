@@ -23,7 +23,13 @@ public class Course {
     public String toString() {
         String result = "== " + courseName + " ==\n";
         for (int i = 0; i < enrolledStudents.length; i++) {
-            result += (i + 1) + ".) " + enrolledStudents[i].toString() + "\n";
+            if (enrolledStudents[i] == null){
+                i++;
+                result += (i) + ".) " + enrolledStudents[i].toString() + "\n";
+            }
+            else{
+            result +=(i + 1) + ".) " + enrolledStudents[i].toString() + "\n";
+            }
         }
         return result;
     }

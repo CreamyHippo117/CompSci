@@ -87,5 +87,24 @@ public class StudentRecord implements Comparable<StudentRecord> {
         }
         return getAverage();
     }
+
+    public boolean equals(StudentRecord other){
+        if (other == null){
+            return false;
+        }
+        if (!this.name.equals(other.name)) {
+            return false;
+        }
+        if (this.scores.length != other.scores.length) {
+            return false;
+        }
+         for (int i = 0; i < scores.length; i++) {
+        if (this.scores[i] != other.scores[i]) {
+            return false;
+        }
+    }
+    return true;
+
+    }
 }
 
